@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lab 10: Next.js - Ruteo Dinámico, SSG, ISR y CSR
 
-## Getting Started
+Este proyecto implementa una aplicación Next.js avanzada y ultra-premium que combina dos universos interactivos: **Pokédex** y **Rick & Morty Multiverse**. Diseñado con interfaces de usuario inmersivas de alta fidelidad, físicas tridimensionales fluidas, fondos interactivos acelerados por hardware y algoritmos de decodificación estética.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Características Clave e Implementación Técnica
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. Arquitectura de Renderizado Híbrido (Next.js Core)
+- **SSG (Static Site Generation)**: Pre-renderizado estático en tiempo de build para las listas principales de Pokemón e Rick & Morty (usando `cache: "force-cache"`).
+- **ISR (Incremental Static Regeneration)**: Las rutas dinámicas individuales de detalle (`/pokemon/[name]` y `/rickandmorty/[id]`) implementan revalidaciones periódicas (`revalidate` de 1 día para Pokémon y 10 días para Rick & Morty), garantizando carga instantánea y datos actualizados en segundo plano.
+- **CSR (Client-Side Rendering)**: El motor de búsqueda en tiempo real de Rick & Morty ejecuta filtros reactivos sobre el cliente a gran velocidad.
+- **Lazy Loading**: Carga de imágenes bajo demanda nativa mediante `next/image` con tamaños adaptativos (`sizes`) para optimización SEO y rendimiento extremo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Diseño Inmersivo Ultra-Premium y Físicas 3D
+- **Dashboard Principal 3D**: Tarjetas de navegación glassmorphic con inclinación tridimensional fluida usando `framer-motion` y halos de colores personalizados (fuego para Pokémon, portal esmeralda para Rick & Morty).
+- **Filtros Cónicos Giratorios**: Contenedores de inputs con marcos de conic-gradient giratorios que aceleran su rotación al hacer `focus` o `hover`.
+- **Canvas Interactivo "Portal Vortex"**: Un fondo galáctico de partículas físicas (`requestAnimationFrame`) que se sienten atraídas magnéticamente al puntero del mouse del usuario y tejen constelaciones luminosas en tiempo real.
+- **Tarjetas Holográficas "Foil Glare"**: Tarjetas de personajes con físicas de inclinación tridimensionales basadas en puntero directo (`style.setProperty`) y doble efecto de reflejo arcoíris (`color-dodge`) y glare reflectante (`overlay`).
+- **Consola de Diagnóstico de Detalle**: Tarjeta glassmorphic de alta densidad con micro-tarjetas técnicas y íconos vectoriales SVG limpios de alta tecnología para cada campo de datos del personaje.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Decodificador Cibernético Matrix (`ScrambleText`)
+- Un componente que realiza una secuencia de decodificación estética del texto letra por letra.
+- **Zero Layout Shifts**: Preserva la longitud real del texto desde el primer instante.
+- **Hover Trigger**: Permite volver a re-scramblear y decodificar el texto con solo pasar el cursor por encima.
 
-## Learn More
+### 4. Mecanismo Contra Rate-Limits (HTTP 429)
+- El compilador de Next.js ejecuta solicitudes en paralelo durante el build que saturan la API pública de Rick & Morty.
+- Implementamos una función de **Exponential Backoff Retry** en la obtención de personajes para reintentar automáticamente con tiempos de espera progresivos al detectar respuestas 429 de Cloudflare, asegurando un build **100% resiliente y exitoso**.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Instalación y Uso
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Instalar Dependencias**:
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+2. **Correr en Entorno de Desarrollo (Local)**:
+   ```bash
+   npm run dev
+   ```
+   Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Compilar para Producción**:
+   ```bash
+   npm run build
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Iniciar en Producción**:
+   ```bash
+   npm start
+   ```
